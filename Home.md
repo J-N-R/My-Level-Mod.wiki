@@ -32,7 +32,7 @@ Here is where you can find mod-specific settings and info. A few important files
 Here is where game assets are stored, and then imported into the game. These files are:
 * An sa2blvl file, which represents a Sonic Adventure 2 level.
 * Two SET files, which represent the enemies in your level (the game will crash without these).
-* Optional Spline file(s), which can add rails or scripted loops to your level.
+* Optional Spline file(s), which can add rails or scripted loops to your level. (Can also be in a "Paths" folder)
 * The PRS folder, where textures are stored.
 
 <br>
