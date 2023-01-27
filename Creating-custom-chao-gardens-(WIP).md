@@ -10,9 +10,8 @@ There are two different ways you can import a custom level over a chao garden us
 In your My Level Mod folder, in the "level_options.ini" file, there is a variable called "Level_Import_ID" where you put the numerical id of the level you want to port over, and the mod handles the rest. Since chao gardens don't have number ids however, they've been given new numbers counting up from the last level, whose id is 66: objLandTableBossLast1 (Biolizard final boss). Following the [list of level ids](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels), the first chao garden id is 67, which is the basic Chao Lobby (nothing unlocked). If at any time you get lost, you can always view the chao ids in the [My Level Mod code](https://github.com/J-N-R/My-Level-Mod/blob/master/Level%20Mod/IniReader.cpp#L369).
 
 Example (Will import over Hero Garden):
-```
-Import_Level=74
-```
+
+![image](https://user-images.githubusercontent.com/80438344/215022374-30267bd3-46fd-4713-a021-0baabdb00002.png)
 
 ### Option 2: Manual import via level_options.ini
 Inside of your My Level Mod folder, in the "level_options.ini" file, there's a variable called "Import_Level" where you can choose an exact landtable to replace, a source landtable you would like to use (optional), and a source texture pack you would like to use (optional).
@@ -25,12 +24,11 @@ Import_Level=(landTable you would like to replace), (your sa2blvl file, optional
 ```
 
 Example (Will import over Hero Garden)):
-```
-Import_Level=objLandTableHero, sunsetGarden.sa2blvl, sunsetGarden.PAK
-```
-or the simple way (Will automatically grab any sa2blvl file or PAK file)
-```
-Import_Level=objLandTableHero
-```
+
+![image](https://user-images.githubusercontent.com/80438344/215022521-6eb3b120-b2c0-470b-8ff7-ff60102c9f53.png)
+
+or the simple way (Will automatically grab any sa2blvl file or PAK file):
+
+![image](https://user-images.githubusercontent.com/80438344/215022577-46690241-f320-4f44-8972-f43396e9160e.png)
 
 Please note that if you use this method, you won't gain any other functionality from the level_options, like simple death planes or spawn points. You can find a list of levels and their official landtable names [on the wiki](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels).
