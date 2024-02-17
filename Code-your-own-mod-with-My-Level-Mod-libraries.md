@@ -20,6 +20,15 @@ My Level Mod uses X-Hax libraries to import levels into the game. While these sh
 
 ![step 1](https://github.com/J-N-R/My-Level-Mod/assets/80438344/2281f599-e001-44d6-8deb-3e8d25a4c3be)
 
+Then, to ensure these dependencies are included in your solution, right-click the My Level Mod project, enter "Properties --> C++ --> General" and add the following lines to "Additional Include Libraries:"
+
+```
+$(SolutionDir)sa2-mod-loader\libmodutils
+$(SolutionDir)sa2-mod-loader\Sa2ModLoader\include
+```
+
+![step 4](https://github.com/J-N-R/My-Level-Mod/assets/80438344/82f4286e-7ab3-4fd9-9f6d-f88a85fe96ae)
+
 The last step is to download a library from the 2010 DirectX SDK, which you can find here: https://www.microsoft.com/en-us/download/details.aspx?id=6812
 
 Since you only need the header files, you can simplify your installation by only installing "DirectX Headers and Libs."
