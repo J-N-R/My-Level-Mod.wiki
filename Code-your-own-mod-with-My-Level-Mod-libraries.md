@@ -15,12 +15,25 @@ To start, clone the github repository in visual studio to get access to the My L
 
 ![Clone My Level Mod onto your computer](https://user-images.githubusercontent.com/80438344/202990713-c3a216bc-1195-47ac-9691-c82574f09540.png)
 
-## Step 2. Open the main cpp file, "MyLevelMod.cpp"
+## Step 2. Update dependencies and install the DirectX SDK
+My Level Mod uses X-Hax libraries to import levels into the game. While these should come included with My Level Mod, you may need to adjust their build tools to versions that come installed on your computer. You can do this by entering the properties of the submodule projects, and updating their Windows SDK and Platform toolset:
+
+![step 1](https://github.com/J-N-R/My-Level-Mod/assets/80438344/2281f599-e001-44d6-8deb-3e8d25a4c3be)
+
+The last step is to download a library from the 2010 DirectX SDK, which you can find here: https://www.microsoft.com/en-us/download/details.aspx?id=6812
+
+Since you only need the header files, you can simplify your installation by only installing "DirectX Headers and Libs."
+
+![step 2](https://github.com/J-N-R/My-Level-Mod/assets/80438344/b9004468-8ca5-4d30-9841-5e630956fc9f)
+
+Once the DirectX SDK has been installed, verify everything is working by building your solution in Visual Studio.
+
+## Step 3. Open the main cpp file, "MyLevelMod.cpp"
 Once you've cloned the repository, find the entry point for where you can code by opening up "MyLevelMod.cpp" in Visual Studio's Solution Explorer.
 
 ![Visual Studio Solution Explorer](https://user-images.githubusercontent.com/80438344/202991217-b2b922d4-0732-4e6f-bee2-106f5ee7ed27.png)
 
-## Step 3. Add your own code, and have fun!
+## Step 4. Add your own code, and have fun!
 Once you've found "MyLevelMod.cpp," you are now free to write your own code as you would make a normal mod! The main difference between coding your own mod and using My Level Mod tools in this way is that you need to keep the Init and onFrame functions in your code to keep My Level Mod working- but otherwise, you can add in whatever you'd like as if it was a regular mod.
 
 Here's a photo of what MyLevelMod.cpp currently looks like as of My Level Mod v4. My Level Mod only requires a few simple lines in these special mod functions to work properly. The photo also includes some examples of how to add custom code. Creating a mod this way will ensure that you will enjoy all the benefits of My Level Mod while also being able to add your own features!
