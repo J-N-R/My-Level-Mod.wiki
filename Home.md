@@ -1,8 +1,8 @@
 # Introduction
-Welcome to the My Level Mod wiki! Here you can find guides on how to use the My Level Mod to import your level, as well as add textures, splines, enemies, etc. Note that this wiki will only go over how to interface with the tool, and if you would like to learn more about how to make textures, splines, and more, please visit the [official Sonic Adventure 2 Modding wiki](https://github.com/X-Hax/SA2BModdingGuide/wiki).
+Welcome to the My Level Mod wiki! Here you can find guides on how to use the My Level Mod to import levels, textures, splines, enemies, and more into Sonic Adventure 2. Please note that this wiki only goes over how to import these assets, and if you would like to learn more about how to create textures and splines, please visit the [official Sonic Adventure 2 Modding wiki](https://github.com/X-Hax/SA2BModdingGuide/wiki).
 
 # Getting Started
-To start using My Level Mod, [download the latest version](https://github.com/J-N-R/My-Level-Mod/releases), extract it, and drop it into your Sonic Adventure 2 mods folder. Once that's done, you'll have an empty template to work with for your custom level- and if you'd like to customize it further, you can rename the "My Level Mod" folder, and edit the mod.ini file to better suit your mod.
+To start using My Level Mod, [download the latest version](https://github.com/J-N-R/My-Level-Mod/releases), extract it, and drop it into your Sonic Adventure 2 mods folder. This will act as your template to work with for your custom level, so feel free to customize it by renaming the folder and editing the mod.ini file to better suit your mod.
 
 After you've customized your mod, drag and drop your level files anywhere into your mod folder. This is included, but not limited to:
 * An sa2blvl file.
@@ -43,63 +43,58 @@ Here is where game assets are stored, and then imported into the game. These fil
 
 This folder mostly just stores PAK files, which act as texture paks for your levels.
 
-<br>
-
-### File structure for multiple levels:
-If you would like to import multiple levels, all you need to do is add additional sa2blvl files and texture pak files. Depending on which level you're
-importing over, you may need to duplicate some of the SET files and manually rename them to match your desired level ID to avoid crashes. To use these additional files, check out the level options breakdown a little further down this page.
+### How to import multiple levels:
+My Level Mod supports importing multiple levels into Sonic Adventure 2. To do this, add additional sa2blvl and texture PAK files to your mod folder, and add additional SET files based on the level ID's you are importing over ([level ID list](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels)). Then, for each additional level you would like to import, include a new "Import_Level" statement specifying the sa2blvl and texture PAK file you would like to use. Read further in the "Level Options" section to learn more about the "Import_Level" statement.
 
 ## Level Options
-The 'level_options.ini' file is home to optional features My Level Mod can add to your level, and is also the host to important settings such as what level you would like to import over. Here is a breakdown of all of the currently available options:
-* Level_Import_ID=(number):
-   * The ID of the level you would like to import over.
+"level_options.ini" is the home for adding features and bonus levels to your mod. Here is a list of all the options currently available: 
 
-   * Default is 13 for city escape, and you can find level ids [here](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels).
+### Level_Import_ID=(number)
+Performs a simple level import over a given level ID ([level ID list](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels)). Importing by level ID will use any sa2blvl and PAK file available in the mod folder, making this the recommended choice for basic use.
 
-   * Any level ID that's over 66 will correspond to a chao garden. Find the garden you would like to import over by visiting the link above, and start counting from objLandTableLobby000 = ID 67.
+Usage:
+* Level_Import_Id=13
+  * This will replace City Escape with any sa2blvl and PAK file in your mod folder.
 
-<br>
+Notes:
+* Automated level features, such as the simple death plane, currently only work with levels imported by ID. Automated level features for multiple levels is currently WIP.
+* Chao gardens are not numbered like regular levels in Sonic Adventure 2. So to compensate, they have been renumbered, and if you would like to import over a Chao garden, please either use an ID from this list ([Chao Garden level IDs](https://github.com/J-N-R/My-Level-Mod/blob/master/Level%20Mod/LevelImporter.cpp#L198)), or use the Import_Level option instead.
 
-* Import_Level=(string, string (optional), string (optional)):
-   * A more manual method to importing a level.
+### Import_Level=(landTableName, levelFileName, texturePakName)
+Performs a level import over a given landTableName, using a given sa2blvl and PAK file. levelFileName and texturePakName are optional, with levelFileName defaulting to landTableName and texturePakName defaulting to levelFileName.
 
-   * **First string given is the landtable you would like to import over.**
-      * If only the first string is given, the mod will try to use files named after the land table.
+Usage:
+* Import_Level=objLandTable0013
+  * This will replace City Escape with given objLandTable0013.sa2blvl and objLandTable0013.pak files.
 
-      * Example: Import_Level=objLandTable0013 (expects objLandTable0013.sa2blvl and objLandTable0013.pak)
+* Import_Level=objLandTable0013,RockyMountain.sa2blvl
+  * This will replace City Escape with given RockyMountain.sa2blvl and RockyMountain.pak files.
 
-   * **Second string given is the sa2blvl file you would like to use.**
-      * If only the second string is given, the mod will try to use files named after the sa2blvl file.
+* Import_Level=objLandTable013,RockyMountain.sa2blvl,Mountain.pak
+  * This will replace City Escape with given RockyMountain.sa2blvl and Mountain.pak files.
 
-      * Example: Import_Level=objLandTable0013,RockyMountain.sa2blvl (expects RockyMountain.pak)
+Notes:
+* File extensions are optional, and you can put spaces between commas if you'd like.
+* Automated level features such as simple death plane do not work with levels imported with Import_Level.
+* You can have multiple Import_Level statements, allowing you to import multiple levels into Sonic Adventure 2.
 
-   * **Third string given is the texture pak file you would like to use.**
-      * Example: Import_Level=objLandTable0013,RockyMountain.sa2blvl,Mountain.pak
+### Spawn_Coorinates=(number, number, number)
+Spawns the player at the given coordinates. Note that these are Game Coordinates, meaning that if you are using Blender coordinates, you will have to swap y and z, and flip the sign of z. Example Blender Coordinates: 10, 20, 30 --> Game Coordinates: 10, 30, -20
 
-   * File extensions are optional, and you can put spaces between commas if you'd like.
+Usage:
+* Spawn_Coordinates=10,20,30
 
-<br>
+### Victory_Coorinates=(number, number, number)
+Has the player perform their victory celebration at the given coordinates. Note that these are Game Coordinates, meaning that if you are using Blender coordinates, you will have to swap y and z, and flip the sign of z. Example Blender Coordinates: 10, 20, 30 --> Game Coordinates: 10, 30, -20
 
-* Spawn_Coorinates=(number, number, number):
-   * The x, y, and z coordinates your character will spawn at.
+Usage:
+* Victory_Coordinates=10,20,30
 
-   * Only supports levels imported by Level_Import_ID.
+### Simple_Death_Plane=(number)
+Automatically kills the player once they go under the given y-level. This is a basic alternative to Death Zones, which are areas of collision that automatically kill the player upon entering.
 
-<br>
-
-* Victory_Coordinates=(number, number, number)
-   * The x, y, and z coordinates your character will do their victory pose at.
-
-   * Only supports levels imported by Level_Import_ID.
-
-<br>
-
-* Simple_Death_Plane=(number, or gibberish for OFF)
-   * Kills Sonic automatically once he goes under a certain y-level.
-
-   * Only supports levels imported by Level_Import_ID.
-
-<br>
+Usage:
+* Simple_Death_Plane=-15
 
 ## Debugging
 While the mod is very automated, sometimes something can go wrong! If the game crashes, make sure that your file structure is good, the level file you created isn't corrupted, and your texture pak file exists.
