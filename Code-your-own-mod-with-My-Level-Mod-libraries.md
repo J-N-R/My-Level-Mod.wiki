@@ -44,7 +44,7 @@ Here's a photo of what MyLevelMod.cpp currently looks like as of My Level Mod v4
 
 > **Note**: I'd recommend that if you're creating your own mod this way, that you rename the cpp file and the visual studio project to better fit your mod, and to keep things clearer.
 
-## For complex mods or changes
+# For complex mods or changes
 If your mod requires more control over levels than the My Level Mod code gives you, this project also provides easy to use libraries that allows you to manually import and edit levels in the game. For most cases, this control is not necessary, and the above clone steps should be enough. But if you know for certain that you need more control, keep reading to learn more about how you can use My Level Mod's libraries.
 
 ## IniReader
