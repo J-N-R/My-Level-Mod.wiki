@@ -46,7 +46,10 @@ This folder mostly just stores PAK files, which act as texture paks for your lev
 ### How to import multiple levels:
 My Level Mod supports importing multiple levels into Sonic Adventure 2. To do this, add additional sa2blvl and texture PAK files to your mod folder, and add additional SET files based on the level ID's you are importing over ([level ID list](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels)). Then, for each additional level you would like to import, include a new "Import_Level" statement specifying the sa2blvl and texture PAK file you would like to use. Read further in the "Level Options" section to learn more about the "Import_Level" statement.
 
-# Level Options
+# Level Options (OLD)
+
+**Note: These level options are for editions of My Level Mod that are version 4 or older. For new instructions, please view the included README files with My Level Mod.**
+
 "level_options.ini" is the home for adding features and bonus levels to your mod. Here is a list of all the options currently available: 
 
 ## Level_Import_ID=(number)
