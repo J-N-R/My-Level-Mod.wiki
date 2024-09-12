@@ -6,7 +6,10 @@ Chao garden modding works pretty similar to level mods, but there are a few impo
 ## Importing a custom level over a chao garden
 There are two different ways you can import a custom level over a chao garden using My Level Mod.
 
-### Option 1: Using level IDs.
+### Option 1 (OLD): Using level IDs.
+
+**Note: This option has been made obsolete by My Level Mod v4.5. For new instructions, please look at the README files included with My Level Mod.**
+
 In your My Level Mod folder, in the "level_options.ini" file, there is a variable called "Level_Import_ID" where you put the numerical id of the level you want to port over, and the mod handles the rest. Since chao gardens don't have number ids however, they've been given new numbers counting up from the last level, whose id is 66: objLandTableBossLast1 (Biolizard final boss). Following the [list of level ids](https://github.com/X-Hax/SA2BModdingGuide/wiki/Levels), the first chao garden id is 67, which is the basic Chao Lobby (nothing unlocked). If at any time you get lost, you can always view the chao ids in the [My Level Mod code](https://github.com/J-N-R/My-Level-Mod/blob/master/Level%20Mod/IniReader.cpp#L369).
 
 Example (Will import over Hero Garden):
