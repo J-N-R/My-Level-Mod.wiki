@@ -15,18 +15,12 @@ To start, clone the github repository in visual studio to get access to the My L
 
 ![Clone My Level Mod onto your computer](https://user-images.githubusercontent.com/80438344/202990713-c3a216bc-1195-47ac-9691-c82574f09540.png)
 
-### Step 2. Update dependencies and install the DirectX SDK
+### Step 2. Update dependencies
 My Level Mod uses X-Hax libraries to import levels into the game. While these should come included with My Level Mod, you may need to adjust their build tools to versions that come installed on your computer. You can do this by entering the properties of the submodule projects, and updating their Windows SDK and Platform toolset:
 
 ![step 1](https://github.com/J-N-R/My-Level-Mod/assets/80438344/2281f599-e001-44d6-8deb-3e8d25a4c3be)
 
-Then download the 2010 DirectX SDK, which you can find here: https://www.microsoft.com/en-us/download/details.aspx?id=6812
-
-Since you only need the header files, you can simplify your installation by only installing "DirectX Headers and Libs."
-
-![step 2](https://github.com/J-N-R/My-Level-Mod/assets/80438344/b9004468-8ca5-4d30-9841-5e630956fc9f)
-
-Once the DirectX SDK has been installed, verify everything is working by setting your target to "Release x86" and by building your solution in Visual Studio.
+Once you have updated and configured your dependencies, verify everything is working by setting your target to "Release x86" and by building your solution in Visual Studio.
 
 ![image](https://github.com/J-N-R/My-Level-Mod/assets/80438344/7e0dc449-dd8b-4998-a630-c83780134809)
 
